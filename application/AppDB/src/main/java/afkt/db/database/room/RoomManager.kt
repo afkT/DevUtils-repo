@@ -59,7 +59,7 @@ object RoomManager {
                 sDatabaseMaps[databaseName] = database
             } catch (e: Exception) {
                 if (log_isPrintLog()) {
-                    TAG.log_eTag(message = "database", throwable = e)
+                    e.log_eTag(tag = TAG, message = "database")
                 }
             }
         }
@@ -68,7 +68,7 @@ object RoomManager {
                 return database as T
             } catch (e: Exception) {
                 if (log_isPrintLog()) {
-                    TAG.log_eTag(message = "database convert T", throwable = e)
+                    e.log_eTag(tag = TAG, message = "database convert T")
                 }
             }
             return null

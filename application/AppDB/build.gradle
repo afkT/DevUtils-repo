@@ -23,16 +23,10 @@ dependencies {
     // = kotlin =
     // ==========
 
-    api deps.kotlin.room
-    api deps.kotlin.room_runtime
-    kapt deps.kotlin.room_compiler
-    kapt deps.kotlin.metadata
-
-    // ============
-    // = androidx =
-    // ============
-
-    api deps.androidx.multidex
+    api deps_kotlin.room
+    api deps_kotlin.room_runtime
+    kapt deps_kotlin.room_compiler
+    kapt deps_kotlin.metadata
 
     // ================
     // = Dev 系列开发库 =

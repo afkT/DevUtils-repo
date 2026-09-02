@@ -1,12 +1,12 @@
 package afkt.gtpush.base
 
 import afkt.gtpush.push.extensions.PushHelper
-import androidx.multidex.MultiDexApplication
+import android.app.Application
 import com.therouter.TheRouter
 import dev.DevUtils
 import dev.engine.DevEngine
 
-class BaseApplication : MultiDexApplication() {
+class BaseApplication : Application() {
 
     // 日志 TAG
     val TAG = "GTPush_TAG"

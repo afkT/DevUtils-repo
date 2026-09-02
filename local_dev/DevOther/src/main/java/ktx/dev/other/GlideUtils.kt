@@ -7,8 +7,8 @@ import android.view.View
 import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import dev.base.DevSource
-import dev.engine.image.GlideEngineImpl
-import dev.engine.image.ImageConfig
+import dev.engine.core.image.GlideEngineImpl
+import dev.engine.core.image.ImageConfig
 import dev.engine.image.listener.LoadListener
 import dev.engine.image.listener.OnConvertListener
 

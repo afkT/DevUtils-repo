@@ -137,30 +137,22 @@ class MainViewModel : BaseViewModel() {
     // 分享回调事件
     private val shareListener = object : ShareListener<ShareParams> {
         override fun onStart(params: ShareParams?) {
-            TAG.log_dTag(
-                message = "开始分享"
-            )
+            "开始分享".log_dTag(tag = TAG)
         }
 
         override fun onResult(params: ShareParams?) {
-            TAG.log_dTag(
-                message = "分享成功"
-            )
+            "分享成功".log_dTag(tag = TAG)
         }
 
         override fun onError(
             params: ShareParams?,
             throwable: Throwable?
         ) {
-            TAG.log_dTag(
-                message = "分享失败\n${ThrowableUtils.getThrowable(throwable)}"
-            )
+            "分享失败\n${ThrowableUtils.getThrowable(throwable)}".log_dTag(tag = TAG)
         }
 
         override fun onCancel(params: ShareParams?) {
-            TAG.log_dTag(
-                message = "取消分享"
-            )
+            "取消分享".log_dTag(tag = TAG)
         }
     }
 }

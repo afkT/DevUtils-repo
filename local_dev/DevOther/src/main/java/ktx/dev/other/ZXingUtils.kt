@@ -1,12 +1,12 @@
 package ktx.dev.other
 
 import android.graphics.Bitmap
-import dev.engine.barcode.BarCodeConfig
-import dev.engine.barcode.BarCodeData
-import dev.engine.barcode.BarCodeResult
-import dev.engine.barcode.ZXingEngineImpl
 import dev.engine.barcode.listener.BarCodeDecodeCallback
 import dev.engine.barcode.listener.BarCodeEncodeCallback
+import dev.engine.core.barcode.BarCodeConfig
+import dev.engine.core.barcode.BarCodeData
+import dev.engine.core.barcode.BarCodeResult
+import dev.engine.core.barcode.ZXingEngineImpl
 
 /**
  * detail: ZXing 条形码、二维码工具类

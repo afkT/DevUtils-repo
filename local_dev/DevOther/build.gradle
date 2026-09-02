@@ -10,8 +10,8 @@ dependencies {
     // = kotlin =
     // ==========
 
-    api deps.kotlin.work_runtime
-    api deps.kotlin.datastore_preferences
+    api deps_kotlin.work_runtime
+    api deps_kotlin.datastore_preferences
 
     // ================
     // = Dev 系列开发库 =
@@ -20,10 +20,13 @@ dependencies {
     // DevSimple - 简单敏捷开发库
     api deps.dev.dev_simple
 
+    // DevDeprecated - Dev 系列库弃用代码统一存储库
+    api deps.dev.dev_deprecated
+
     // ============
     // = 快捷开发库 =
     // ============
 
     // EventBus 事件订阅分发 https://github.com/greenrobot/EventBus
-    api deps_lib.common.eventbus
+    api "org.greenrobot:eventbus:3.3.1"
 }

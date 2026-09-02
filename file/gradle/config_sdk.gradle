@@ -18,9 +18,9 @@ ext {
 
                     // https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/android-integrating-sdk-0000001050040084
                     // 华为推送所需 https://mvnrepository.com/artifact/com.huawei.agconnect/agcp
-                    huawei_agconnect_plugin: "com.huawei.agconnect:agcp:1.9.1.303",
+                    huawei_agconnect_plugin: "com.huawei.agconnect:agcp:1.9.6.300",
                     // 荣耀推送所需 https://developer.honor.com/cn/docs/11002/guides/intergrate
-                    hihonor_aps_plugin     : "com.hihonor.mcs:asplugin:2.0.1.300",
+                    hihonor_aps_plugin     : "com.hihonor.mcs:asplugin:2.0.1.301",
             ],
             "common" : [
 

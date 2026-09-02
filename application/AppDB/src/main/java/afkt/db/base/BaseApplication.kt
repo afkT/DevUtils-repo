@@ -1,6 +1,6 @@
 package afkt.db.base
 
-import androidx.multidex.MultiDexApplication
+import android.app.Application
 import com.scwang.smart.refresh.footer.ClassicsFooter
 import com.scwang.smart.refresh.header.ClassicsHeader
 import com.scwang.smart.refresh.layout.SmartRefreshLayout
@@ -12,7 +12,7 @@ import dev.engine.DevEngine
  * detail: Base Application
  * @author Ttt
  */
-class BaseApplication : MultiDexApplication() {
+class BaseApplication : Application() {
 
     // 日志 TAG
     val TAG = "AppDB_TAG"

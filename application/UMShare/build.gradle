@@ -21,12 +21,6 @@ android {
 
 dependencies {
 
-    // ============
-    // = androidx =
-    // ============
-
-    api deps.androidx.multidex
-
     // ================
     // = Dev 系列开发库 =
     // ================

@@ -3,10 +3,10 @@ package afkt.accessibility
 import afkt.accessibility.service.AccessibilityListenerService
 import afkt.accessibility.utils.ActivityChangedEvent
 import afkt.accessibility.utils.EventBusUtils
+import android.app.Application
 import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
-import androidx.multidex.MultiDexApplication
 import dev.DevUtils
 import dev.utils.DevFinal
 import dev.utils.common.StringUtils
@@ -15,7 +15,7 @@ import dev.utils.common.StringUtils
  * detail: Base Application
  * @author Ttt
  */
-class BaseApplication : MultiDexApplication() {
+class BaseApplication : Application() {
 
     // 日志 TAG
     val TAG = "Accessibility_TAG"
