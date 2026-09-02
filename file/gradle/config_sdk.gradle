@@ -34,10 +34,10 @@ ext {
                     qq_opensdk              : "com.tencent.tauth:qqopensdk:3.53.0",
                     // https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html
                     // 微信官方 SDK 依赖库 https://mvnrepository.com/artifact/com.tencent.mm.opensdk/wechat-sdk-android-without-mta
-                    wechat_opensdk          : "com.tencent.mm.opensdk:wechat-sdk-android:6.8.24",
+                    wechat_opensdk          : "com.tencent.mm.opensdk:wechat-sdk-android:6.8.40",
                     // 新浪微博官方 SDK 依赖库 https://github.com/sinaweibosdk/weibo_android_sdk
                     // https://github.com/sinaweibosdk/weibo_android_sdk/blob/master/update_log.md
-                    sinaweibo_opensdk       : "io.github.sinaweibosdk:core:13.10.2@aar",
+                    sinaweibo_opensdk       : "io.github.sinaweibosdk:core:13.10.8@aar",
                     // https://developers.dingtalk.com/document/mobile-app-guide/android-sharing-sdk-access-process
                     // https://mvnrepository.com/artifact/com.alibaba.android/ddsharesdk
                     ddshare_opensdk         : "com.alibaba.android:ddsharesdk:1.2.2",
@@ -46,19 +46,19 @@ ext {
                     honorid_opensdk         : "com.hihonor.mcs:honorid-opensdk:8.0.1.351",
                     // 抖音 https://mvnrepository.com/search?q=com.bytedance.ies.ugc.aweme
                     // https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-china-external
-                    bytedance_china_opensdk : "com.bytedance.ies.ugc.aweme:opensdk-china-external:0.1.9.9",
+                    bytedance_china_opensdk : "com.bytedance.ies.ugc.aweme:opensdk-china-external:0.2.0.11",
                     // https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-common
-                    bytedance_common_opensdk: "com.bytedance.ies.ugc.aweme:opensdk-common:0.1.9.9",
+                    bytedance_common_opensdk: "com.bytedance.ies.ugc.aweme:opensdk-common:0.2.0.10",
 
                     // =======
                     // = 推送 =
                     // =======
 
                     // 华为推送 https://developer.huawei.com/consumer/cn/doc/HMSCore-Guides/android-app-version-0000001074227861
-                    huawei_push             : "com.huawei.hms:push:6.12.0.300",
+                    huawei_push             : "com.huawei.hms:push:6.13.0.301",
                     // https://developer.hihonor.com/cn/kitdoc?category=%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1&kitId=11002&navigation=guides&docId=intergrate.md&token=
                     // 荣耀推送 https://developer.honor.com/cn/docs/11002/guides/version-history
-                    hihonor_push            : "com.hihonor.mcs:push:7.0.61.303",
+                    hihonor_push            : "com.hihonor.mcs:push:10.0.31.302",
             ],
             "jiguang": [
 
@@ -77,32 +77,32 @@ ext {
                     // ==========
 
                     // https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush
-                    jpush            : "cn.jiguang.sdk:jpush:5.3.1",
+                    jpush            : "cn.jiguang.sdk:jpush:6.2.1",
                     // https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore
-                    jcore            : "cn.jiguang.sdk:jcore:4.6.1",
+                    jcore            : "cn.jiguang.sdk:jcore:5.5.2",
 
                     // Google Play 版本
                     // https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush-google
-                    jpush_google     : "cn.jiguang.sdk:jpush-google:5.3.1",
+                    jpush_google     : "cn.jiguang.sdk:jpush-google:6.2.1",
                     // https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore-google
-                    jcore_google     : "cn.jiguang.sdk:jcore-google:4.6.1",
+                    jcore_google     : "cn.jiguang.sdk:jcore-google:5.5.2",
 
                     // ============
                     // = 第三方厂商 =
                     // ============
 
                     // 华为 https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/huawei
-                    huawei_sdk_plugin: "cn.jiguang.sdk.plugin:huawei:5.3.1",
+                    huawei_sdk_plugin: "cn.jiguang.sdk.plugin:huawei:6.2.1",
                     // 小米 https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/xiaomi
-                    xiaomi_sdk_plugin: "cn.jiguang.sdk.plugin:xiaomi:5.3.1",
+                    xiaomi_sdk_plugin: "cn.jiguang.sdk.plugin:xiaomi:6.2.1",
                     // OPPO https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/oppo
-                    oppo_sdk_plugin  : "cn.jiguang.sdk.plugin:oppo:5.3.1",
+                    oppo_sdk_plugin  : "cn.jiguang.sdk.plugin:oppo:6.2.1",
                     // VIVO https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/vivo
-                    vivo_sdk_plugin  : "cn.jiguang.sdk.plugin:vivo:5.3.1",
+                    vivo_sdk_plugin  : "cn.jiguang.sdk.plugin:vivo:6.2.1",
                     // 魅族 https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/meizu
-                    meizu_sdk_plugin : "cn.jiguang.sdk.plugin:meizu:5.3.1",
+                    meizu_sdk_plugin : "cn.jiguang.sdk.plugin:meizu:6.2.1",
                     // 荣耀 https://mvnrepository.com/artifact/cn.jiguang.sdk.plugin/honor
-                    honor_sdk_plugin : "cn.jiguang.sdk.plugin:honor:5.3.1",
+                    honor_sdk_plugin : "cn.jiguang.sdk.plugin:honor:6.2.1",
             ],
             "getui"  : [
 
@@ -126,26 +126,26 @@ ext {
                     // =======
 
                     // 个推 SDK https://mvnrepository.com/artifact/com.getui/gtsdk
-                    gtsdk    : "com.getui:gtsdk:3.3.6.0",
+                    gtsdk    : "com.getui:gtsdk:3.3.13.0",
                     // 个推核心组件 https://mvnrepository.com/artifact/com.getui/gtc
-                    gtc      : "com.getui:gtc:3.2.13.0",
+                    gtc      : "com.getui:gtc:3.3.1.0",
 
                     // ============
                     // = 第三方厂商 =
                     // ============
 
                     // 华为 https://mvnrepository.com/artifact/com.getui.opt/hwp
-                    hwp_opt  : "com.getui.opt:hwp:3.1.2",
+                    hwp_opt  : "com.getui.opt:hwp:3.1.3",
                     // 小米 https://mvnrepository.com/artifact/com.getui.opt/xmp
-                    xmp_opt  : "com.getui.opt:xmp:3.3.3",
+                    xmp_opt  : "com.getui.opt:xmp:3.3.5",
                     // 荣耀 https://mvnrepository.com/artifact/com.getui.opt/honor
                     honor_opt: "com.getui.opt:honor:3.6.0",
                     // 魅族 https://mvnrepository.com/artifact/com.getui.opt/mzp
-                    mzp_opt  : "com.getui.opt:mzp:3.2.4",
+                    mzp_opt  : "com.getui.opt:mzp:3.3.2",
                     // OPPO https://mvn.getui.com/nexus/content/repositories/releases/com/assist-v3/oppo
-                    oppo_opt : "com.assist-v3:oppo:3.4.0",
+                    oppo_opt : "com.assist-v3:oppo:3.6.0",
                     // VIVO https://mvn.getui.com/nexus/content/repositories/releases/com/assist-v3/vivo
-                    vivo_opt : "com.assist-v3:vivo:3.1.3",
+                    vivo_opt : "com.assist-v3:vivo:3.2.0",
                     // UPS 目前支持坚果、索尼、海信手机 https://mvnrepository.com/artifact/com.getui.opt/ups
                     ups_opt  : "com.getui.opt:ups:3.0.3",
             ],
@@ -161,16 +161,16 @@ ext {
                     // =======
 
                     // 必选 https://mvnrepository.com/artifact/com.umeng.umsdk/common
-                    common        : "com.umeng.umsdk:common:9.6.8",
+                    common        : "com.umeng.umsdk:common:9.9.9",
                     // 必选 https://mvnrepository.com/artifact/com.umeng.umsdk/asms
-                    asms          : "com.umeng.umsdk:asms:1.8.2",
+                    asms          : "com.umeng.umsdk:asms:1.8.7.2",
                     // 分享核心库 ( 必选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-core
-                    share_core    : "com.umeng.umsdk:share-core:7.3.3",
+                    share_core    : "com.umeng.umsdk:share-core:7.3.7",
                     // 分享面板功能 ( 可选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-board
-                    share_board   : "com.umeng.umsdk:share-board:7.3.3",
+                    share_board   : "com.umeng.umsdk:share-board:7.3.7",
                     // 集成 U-Link ( 可选 ) 如要统计分享回流次数和分享新增用户指标则必选
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/link
-                    link          : "com.umeng.umsdk:link:1.2.0",
+                    link          : "com.umeng.umsdk:link:2.0.0",
 
                     // =======
                     // = SDK =
@@ -182,15 +182,15 @@ ext {
                      */
 
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/share-qq
-                    share_qq      : "com.umeng.umsdk:share-qq:7.3.3",
+                    share_qq      : "com.umeng.umsdk:share-qq:7.3.7",
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/share-wx
-                    share_wx      : "com.umeng.umsdk:share-wx:7.3.3",
+                    share_wx      : "com.umeng.umsdk:share-wx:7.3.7",
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/share-sina
-                    share_sina    : "com.umeng.umsdk:share-sina:7.3.3",
+                    share_sina    : "com.umeng.umsdk:share-sina:7.3.7",
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/share-alipay
-                    share_alipay  : "com.umeng.umsdk:share-alipay:7.3.3",
+                    share_alipay  : "com.umeng.umsdk:share-alipay:7.3.7",
                     // https://mvnrepository.com/artifact/com.umeng.umsdk/share-dingding
-                    share_dingding: "com.umeng.umsdk:share-dingding:7.3.3",
+                    share_dingding: "com.umeng.umsdk:share-dingding:7.3.7",
             ],
     ]
 }
