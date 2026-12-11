@@ -5,9 +5,9 @@
 <div align="center">
 
 [![GitHub Profile](https://img.shields.io/badge/GitHub-afkT-orange.svg?style=for-the-badge)](https://github.com/afkT)
-[![GitHub License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](https://github.com/afkT/DevUtils-repo/blob/master/LICENSE)
+[![GitHub License](https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=for-the-badge)](https://github.com/afkT/DevUtils-repo/blob/main/LICENSE)
 [![Maven](https://img.shields.io/badge/Maven-Dev-5776E0.svg?style=for-the-badge)](https://search.maven.org/search?q=io.github.afkt)
-[![Android API](https://img.shields.io/badge/API-23%2B-brightgreen.svg?style=for-the-badge)](https://developer.android.com/about/versions)
+[![Android API](https://img.shields.io/badge/API-24%2B-brightgreen.svg?style=for-the-badge)](https://developer.android.com/about/versions)
 
 </div>
 

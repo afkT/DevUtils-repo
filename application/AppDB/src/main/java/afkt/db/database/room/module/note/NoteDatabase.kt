@@ -3,20 +3,19 @@ package afkt.db.database.room.module.note
 import afkt.db.database.room.AbstractRoomDatabase
 import afkt.db.database.room.RoomManager
 import android.text.TextUtils
-import androidx.room.Database
-import androidx.room.Room
-import androidx.room.TypeConverters
+import androidx.room3.Database
+import androidx.room3.Room
+import androidx.room3.ColumnTypeConverters
+import androidx.sqlite.driver.AndroidSQLiteDriver
 import dev.DevUtils
 
 /**
  * detail: Room 数据库创建
  * @author Ttt
- * exportSchema = true 导出 JSON 文件
- * build.gradle
- * arguments += ["room.schemaLocation": "$projectDir/schemas".toString()]
+ * 启用 exportSchema 后, 数据库 schema 导出到 AppDB/schemas
  */
 @Database(entities = [Note::class, NotePicture::class], version = 1, exportSchema = false)
-@TypeConverters(value = [NoteConverter::class])
+@ColumnTypeConverters(value = [NoteConverter::class])
 abstract class NoteDatabase : AbstractRoomDatabase() {
 
     // =======
@@ -54,8 +53,7 @@ abstract class NoteDatabase : AbstractRoomDatabase() {
                 DevUtils.getContext(),
                 NoteDatabase::class.java, dbName
             )
-                // 允许主线程访问数据库
-                .allowMainThreadQueries()
+                .setDriver(AndroidSQLiteDriver())
                 // 构建数据库
                 .build()
             return database

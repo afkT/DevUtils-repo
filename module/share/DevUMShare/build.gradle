@@ -22,55 +22,52 @@ dependencies {
     // = 友盟分享 =
     // ==========
 
-    // 必选 https://mvnrepository.com/artifact/com.umeng.umsdk/common
+    // 友盟 SDK 公共组件 ( 必选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/common
     api deps_sdk.umeng.common
-    // 必选 https://mvnrepository.com/artifact/com.umeng.umsdk/asms
+    // 友盟 SDK ASMS 组件 ( 必选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/asms
     api deps_sdk.umeng.asms
-    // 分享核心库 ( 必选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-core
+    // 友盟分享核心库 ( 必选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-core
     api deps_sdk.umeng.share_core
-    // 分享面板功能 ( 可选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-board
+    // 友盟分享面板 ( 可选 ) https://mvnrepository.com/artifact/com.umeng.umsdk/share-board
     api deps_sdk.umeng.share_board
-    // 集成 U-Link ( 可选 ) 如要统计分享回流次数和分享新增用户指标则必选
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/link
+    // 友盟 U-Link ( 统计分享回流和新增用户时需接入 ) https://mvnrepository.com/artifact/com.umeng.umsdk/link
     api deps_sdk.umeng.link
 
     // =======
     // = SDK =
     // =======
 
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/share-qq
+    // 友盟QQ分享组件 https://mvnrepository.com/artifact/com.umeng.umsdk/share-qq
     api deps_sdk.umeng.share_qq
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/share-wx
+    // 友盟微信分享组件 https://mvnrepository.com/artifact/com.umeng.umsdk/share-wx
     api deps_sdk.umeng.share_wx
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/share-sina
+    // 友盟微博分享组件 https://mvnrepository.com/artifact/com.umeng.umsdk/share-sina
     api deps_sdk.umeng.share_sina
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/share-alipay
+    // 友盟支付宝分享组件 https://mvnrepository.com/artifact/com.umeng.umsdk/share-alipay
     api deps_sdk.umeng.share_alipay
-    // https://mvnrepository.com/artifact/com.umeng.umsdk/share-dingding
+    // 友盟钉钉分享组件 https://mvnrepository.com/artifact/com.umeng.umsdk/share-dingding
     api deps_sdk.umeng.share_dingding
 
     // ================
     // = 第三方厂商 SDK =
     // ================
 
-    api files('libs/open_sdk_3.5.17.3_r75955a58_lite.jar')
-//    // QQ 官方 SDK 依赖库 https://mvnrepository.com/artifact/com.tencent.tauth/qqopensdk
-//    api deps_sdk.common.qq_opensdk // 使用 libs/jar
+    // QQ 登录与分享 SDK ( 官方 Lite JAR ) https://wiki.connect.qq.com/sdk%E4%B8%8B%E8%BD%BD/
+    api files('libs/open_sdk_3.5.20_r7c1b71aa_lite.jar')
     // https://developers.weixin.qq.com/doc/oplatform/Mobile_App/Access_Guide/Android.html
-    // 微信官方 SDK 依赖库 https://mvnrepository.com/artifact/com.tencent.mm.opensdk/wechat-sdk-android-without-mta
+    // 微信开放 SDK https://mvnrepository.com/artifact/com.tencent.mm.opensdk/wechat-sdk-android
     api deps_sdk.common.wechat_opensdk
-    // 新浪微博官方 SDK 依赖库 https://github.com/sinaweibosdk/weibo_android_sdk
+    // 微博分享 SDK https://github.com/sinaweibosdk/weibo_android_sdk
     // https://github.com/sinaweibosdk/weibo_android_sdk/blob/master/update_log.md
     api deps_sdk.common.sinaweibo_opensdk
     // https://developers.dingtalk.com/document/mobile-app-guide/android-sharing-sdk-access-process
-    // https://mvnrepository.com/artifact/com.alibaba.android/ddsharesdk
+    // 钉钉分享 SDK https://mvnrepository.com/artifact/com.alibaba.android/ddsharesdk
     api deps_sdk.common.ddshare_opensdk
     // https://developer.hihonor.com/cn/kitdoc?category=%E5%9F%BA%E7%A1%80%E6%9C%8D%E5%8A%A1&kitId=11001&navigation=guides&docId=android-intergrate-sdk.md&token=
-    // 荣耀 https://developer.honor.com/cn/docs/11001/guides/sdk-version-history
+    // 荣耀账号登录 SDK https://developer.honor.com/cn/docs/11001/guides/sdk-version-history
     api deps_sdk.common.honorid_opensdk
-    // 抖音 https://mvnrepository.com/search?q=com.bytedance.ies.ugc.aweme
-    // https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-china-external
+    // 抖音开放 SDK ( 国内版 ) https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-china-external
     api deps_sdk.common.bytedance_china_opensdk
-    // https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-common
+    // 抖音开放 SDK 公共组件 https://mvnrepository.com/artifact/com.bytedance.ies.ugc.aweme/opensdk-common
     api deps_sdk.common.bytedance_common_opensdk
 }

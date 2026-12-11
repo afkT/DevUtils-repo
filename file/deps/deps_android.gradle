@@ -1,34 +1,50 @@
-// Android lib 依赖配置
+// Android 基础依赖 ( Kotlin, AndroidX 和界面组件 )
 dependencies {
 
     // ==========
     // = kotlin =
     // ==========
 
+    // Kotlin 标准库 https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-stdlib
     api deps_kotlin.stdlib
-    api deps_kotlin.core
+    // Kotlin 协程核心库 https://mvnrepository.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-core
     api deps_kotlin.coroutines
-    api deps_kotlin.lifecycle_runtime
-    api deps_kotlin.lifecycle_viewmodel
-    api deps_kotlin.lifecycle_livedata
-    api deps_kotlin.lifecycle_viewmodel_savedstate
-    api deps_kotlin.fragment
-    api deps_kotlin.activity
-    api deps_kotlin.navigation_fragment
-    api deps_kotlin.navigation_ui
-    api deps_kotlin.work_runtime
-    api deps_kotlin.palette
 
     // ============
     // = androidx =
     // ============
 
-    api deps_androidx.design
+    // Activity 生命周期与结果回调 https://mvnrepository.com/artifact/androidx.activity/activity
+    api deps_androidx.activity
+    // Fragment 页面管理与生命周期 https://mvnrepository.com/artifact/androidx.fragment/fragment
+    api deps_androidx.fragment
+    // Navigation 页面导航 https://mvnrepository.com/artifact/androidx.navigation
+    api deps_androidx.navigation_fragment
+    api deps_androidx.navigation_ui
+    // AppCompat 界面与主题兼容 https://mvnrepository.com/artifact/androidx.appcompat
     api deps_androidx.appcompat
     api deps_androidx.appcompat_resources
-    api deps_androidx.cardview
+    // Android 基础工具与兼容 API https://mvnrepository.com/artifact/androidx.core/core
+    api deps_androidx.core
+    // Lifecycle 生命周期感知与状态管理 https://mvnrepository.com/artifact/androidx.lifecycle
+    api deps_androidx.lifecycle_runtime
+    api deps_androidx.lifecycle_viewmodel
+    api deps_androidx.lifecycle_livedata
+    api deps_androidx.lifecycle_viewmodel_savedstate
+    // RecyclerView 列表与网格容器 https://mvnrepository.com/artifact/androidx.recyclerview/recyclerview
     api deps_androidx.recyclerview
-    api deps_androidx.constraint_layout
+    // ViewPager2 滑动分页容器 https://mvnrepository.com/artifact/androidx.viewpager2/viewpager2
     api deps_androidx.viewpager2
+    // ConstraintLayout 约束布局 https://mvnrepository.com/artifact/androidx.constraintlayout/constraintlayout
+    api deps_androidx.constraint_layout
+    // CardView 圆角阴影容器 https://mvnrepository.com/artifact/androidx.cardview/cardview
+    api deps_androidx.cardview
+    // Palette 从图片提取颜色 https://mvnrepository.com/artifact/androidx.palette/palette
+    api deps_androidx.palette
+    // WorkManager 后台任务调度 https://mvnrepository.com/artifact/androidx.work/work-runtime
+    api deps_androidx.work_runtime
+    // Android Material 界面组件 https://mvnrepository.com/artifact/com.google.android.material/material
+    api deps_androidx.design
+    // FlexboxLayout 可伸缩布局 ( 支持 RecyclerView 集成 ) https://mvnrepository.com/artifact/com.google.android.flexbox/flexbox
     api deps_androidx.flexbox
 }

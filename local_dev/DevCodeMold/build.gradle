@@ -8,13 +8,13 @@ dependencies {
     // = Dev 系列开发库 =
     // ================
 
-    // DevJava - Java 工具类库 ( 不依赖 android api )
-    api deps.dev.dev_java
+    // DevJava - Java 工具类库 ( 不依赖 Android API )
+    api deps.afkt.dev_java
 
     // ============
     // = 快捷开发库 =
     // ============
 
-    // Gson https://github.com/google/gson
+    // Gson JSON 序列化与反序列化 https://github.com/google/gson
     api deps_lib.common.gson
 }

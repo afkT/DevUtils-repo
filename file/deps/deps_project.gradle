@@ -1,60 +1,58 @@
-// DevUtils 示例项目 - 第三方 lib 依赖配置
+// 示例应用的第三方依赖
 dependencies {
 
     // ============
     // = 常用开发库 =
     // ============
 
-    // 今日头条屏幕适配方案终极版 https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md
+    // AndroidAutoSize 屏幕适配 https://github.com/JessYanCoding/AndroidAutoSize/blob/master/README-zh.md
     api deps_lib.common.autosize
 
     // ==============
     // = 常用开发组件 =
     // ==============
 
-    // 标题栏框架 https://github.com/getActivity/TitleBar
-    api deps_lib.common_widget.titleBar
-    // 万能阴影布局 https://github.com/lihangleo2/ShadowLayout
+    // ShadowLayout 阴影布局 https://github.com/lihangleo2/ShadowLayout
     api deps_lib.common_widget.shadowLayout
+    // TitleBar Android 标题栏组件 https://github.com/getActivity/TitleBar
+    api deps_lib.common_widget.titleBar
 
     // ====================
     // = UI 功能性相关组件库 =
     // ====================
 
-    // Banner 库 https://github.com/youth5201314/banner
-    api deps_lib.feature_widget.banner
-    // 多类型 ViewType Adapter https://github.com/drakeet/MultiType
-    api deps_lib.feature_widget.multitype
-    // 弹窗库 https://github.com/junixapp/XPopup
+    // XPopup 弹窗库 https://github.com/junixapp/XPopup
     api deps_lib.feature_widget.xPopup
-    // GravitySnapHelper https://github.com/rubensousa/GravitySnapHelper
+    // Banner 轮播组件 https://github.com/youth5201314/banner
+    api deps_lib.feature_widget.banner
+    // MultiType 多类型列表适配器 https://github.com/drakeet/MultiType
+    api deps_lib.feature_widget.multitype
+    // GravitySnapHelper 将 RecyclerView 列表项吸附到边缘 https://github.com/rubensousa/GravitySnapHelper
     api deps_lib.feature_widget.gravity_snaphelper
 
-    // ===============
-    // = 图片相关组件库 =
-    // ===============
-
-    // Android 平台下的图片选择器 https://github.com/LuckSiege/PictureSelector
-    api deps_lib.image_widget.pictureSelector
-    api deps_lib.image_widget.pictureSelector_camerax
-    // GPU Filters https://github.com/cats-oss/android-gpuimage
-    api deps_lib.image_widget.gpuimage
-
-    // ===================
+    // ==================
     // = UI 效果相关组件库 =
-    // ===================
+    // ==================
 
-    // RecyclerView 实现顶部吸附效果 https://github.com/Gavin-ZYX/StickyDecoration
+    // StickyDecoration RecyclerView 分组标题吸顶 https://github.com/Gavin-ZYX/StickyDecoration
     api deps_lib.ui_widget.stickyDecoration
-    // 加载动画效果 https://github.com/dinuscxj/LoadingDrawable
-    api deps_lib.ui_widget.loading_drawable
-    // 评价等级控件 https://github.com/williamyyu/SimpleRatingBar
+    // SimpleRatingBar 自定义评分控件 https://github.com/williamyyu/SimpleRatingBar
     api deps_lib.ui_widget.simple_ratingbar
 
     // ===============
     // = 动画相关组件库 =
     // ===============
 
-//    // 动画库 https://github.com/airbnb/lottie-android
+//    // Lottie 矢量动画播放 https://github.com/airbnb/lottie-android
 //    api deps_lib.anim_widget.lottie
+
+    // ===============
+    // = 图片相关组件库 =
+    // ===============
+
+    // GPUImage 基于 OpenGL 的图像滤镜 https://github.com/wasabeef/android-gpuimage
+    api deps_lib.image_widget.gpuimage
+    // PictureSelector 图片选择 ( 核心库必需, 压缩、裁剪和自定义相机按需引入 ) https://github.com/LuckSiege/PictureSelector
+    api deps_lib.image_widget.pictureSelector
+    api deps_lib.image_widget.pictureSelector_camerax
 }

@@ -7,7 +7,7 @@
 ```
 - application                 | 根目录
    - Accessibility            | Android 无障碍使用 ( Activity 栈 )
-   - AppDB                    | Room Database 使用示例
+   - AppDB                    | Room 3 数据库使用示例
    - GTPush                   | 个推推送 ( 逻辑 ) 处理
    - JPush                    | 极光推送 ( 逻辑 ) 处理
    - UMShare                  | 友盟分享 ( 逻辑 ) 处理

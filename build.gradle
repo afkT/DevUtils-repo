@@ -8,51 +8,26 @@ buildscript {
         google()
         mavenCentral()
 
-        // AliRepo 阿里仓库服务 https://maven.aliyun.com/mvn/view
-        maven { url "https://maven.aliyun.com/repository/central" }
-        maven { url "https://maven.aliyun.com/repository/public" }
-        maven { url "https://maven.aliyun.com/repository/google" }
-        maven { url "https://maven.aliyun.com/repository/gradle-plugin" }
-        maven { url "https://maven.aliyun.com/repository/apache-snapshots" }
-        maven { url "https://maven.aliyun.com/repository/jcenter" }
+        // 构建插件及其传递依赖使用 Google Maven 和 Maven Central
+        maven { url = "https://maven.aliyun.com/repository/central" }
+        maven { url = "https://maven.aliyun.com/repository/google" }
 
-        // jitpack maven
-        maven { url "https://jitpack.io" }
-
-        maven { url "https://plugins.gradle.org/m2" }
-
-        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
-
-        maven { url "https://repo1.maven.org/maven2/" }
-
-        // =============
-        // = 第三方 SDK =
-        // =============
-
-        // 个推 maven
-        maven { url "https://mvn.getui.com/nexus/content/repositories/releases/" }
-
-        // 华为 maven
-        maven { url "https://developer.huawei.com/repo/" }
-
-        // 荣耀 maven
-        maven { url "https://developer.hihonor.com/repo/" }
-
-        // 微博 maven
-        maven { url "https://dl.bintray.com/thelasterstar/maven/" }
-
-        // 抖音 maven
-        maven { url "https://artifact.bytedance.com/repository/AwemeOpenSDK" }
+        // 华为和荣耀推送的构建插件分别由对应厂商仓库提供
+        maven { url = "https://developer.huawei.com/repo/" }
+        maven { url = "https://developer.hihonor.com/repo/" }
     }
 
     dependencies {
-        // https://mvnrepository.com/artifact/com.android.tools.build/gradle
-        classpath 'com.android.tools.build:gradle:9.4.0'
-        // AGP 内置 Kotlin 下替代 kotlin-kapt（提供 com.android.legacy-kapt 插件）
-        classpath 'com.android.tools.build:gradle-kotlin:9.4.0'
-        // kotlin https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-gradle-plugin
+
+        // Android Gradle Plugin ( AGP ) https://mvnrepository.com/artifact/com.android.tools.build/gradle
+        // gradle-kotlin 提供 com.android.legacy-kapt, 用于 AGP 内置 Kotlin 下运行 KAPT
+        classpath 'com.android.tools.build:gradle:9.5.3'
+        classpath 'com.android.tools.build:gradle-kotlin:9.5.3'
+        // Kotlin Gradle 插件 ( 编译与构建配置 ) https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-gradle-plugin
         classpath rootProject.ext.deps.build.kotlin_gradle_plugin
-        // TheRouter AutoRegister https://mvnrepository.com/artifact/cn.therouter/plugin
+        // KSP Gradle 插件 ( Kotlin 符号处理 ) https://github.com/google/ksp
+        classpath rootProject.ext.deps.build.ksp_gradle_plugin
+        // TheRouter 自动注册插件 https://mvnrepository.com/artifact/cn.therouter/plugin
         classpath rootProject.ext.deps_lib.router.therouter_plugin
         // 华为推送所需 https://mvnrepository.com/artifact/com.huawei.agconnect/agcp
         classpath rootProject.ext.deps_sdk.plugin.huawei_agconnect_plugin
@@ -61,71 +36,17 @@ buildscript {
     }
 }
 
-allprojects {
-    repositories { // 该 repositories 用于 app、module dependencies 第三方库 implementation 等依赖加载
-
-        // io.github.afkt 仅从阿里云 Central 仓库解析，不参与其它仓库查找
-        exclusiveContent {
-            forRepository {
-                maven {
-                    url = uri("https://maven.aliyun.com/repository/central")
-                }
-            }
-            filter {
-                includeGroup("io.github.afkt")
-            }
-        }
-
-        google()
-        mavenCentral()
-
-        // AliRepo 阿里仓库服务 https://maven.aliyun.com/mvn/view
-        maven { url "https://maven.aliyun.com/repository/central" }
-        maven { url "https://maven.aliyun.com/repository/public" }
-        maven { url "https://maven.aliyun.com/repository/google" }
-        maven { url "https://maven.aliyun.com/repository/gradle-plugin" }
-        maven { url "https://maven.aliyun.com/repository/apache-snapshots" }
-        maven { url "https://maven.aliyun.com/repository/jcenter" }
-
-        // jitpack maven
-        maven { url "https://jitpack.io" }
-
-        maven { url "https://plugins.gradle.org/m2" }
-
-        maven { url "https://oss.sonatype.org/content/repositories/snapshots" }
-
-        maven { url "https://repo1.maven.org/maven2/" }
-
-        // =============
-        // = 第三方 SDK =
-        // =============
-
-        // 个推 maven
-        maven { url "https://mvn.getui.com/nexus/content/repositories/releases/" }
-
-        // 华为 maven
-        maven { url "https://developer.huawei.com/repo/" }
-
-        // 荣耀 maven
-        maven { url "https://developer.hihonor.com/repo/" }
-
-        // 微博 maven
-        maven { url "https://dl.bintray.com/thelasterstar/maven/" }
-
-        // 抖音 maven
-        maven { url "https://artifact.bytedance.com/repository/AwemeOpenSDK" }
-
-        // OPPO maven username、password 是 OPPO 官方要求配置的固定值 ( 不可修改 )
-        maven {
-            url "https://maven.columbus.heytapmobi.com/repository/releases/"
-            credentials {
-                username "nexus"
-                password "c0b08da17e3ec36c3870fed674a0bcb36abc2e23"
-            }
-        }
-    }
+// 子项目各自声明 ext，避免隐式使用根项目属性
+subprojects {
+    // ext.deps、ext.deps_*
+    apply from: rootProject.file("file/gradle/config.gradle")
+    apply from: rootProject.file("file/gradle/config_files.gradle")
 }
 
+// 加载各项目的依赖仓库及来源过滤规则
+apply from: rootProject.file(files.build_repositories_gradle)
+
+// 清理根项目的构建输出目录
 tasks.register('clean', Delete) {
     delete rootProject.buildDir
 }

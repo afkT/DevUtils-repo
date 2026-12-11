@@ -11,8 +11,8 @@ dependencies {
     // = Dev 系列开发库 =
     // ================
 
-    // DevEngine - 第三方框架解耦、一键替换第三方库、同类库多 Engine 组件化混合使用
-    api deps.dev.dev_engine
+    // DevEngine - 第三方库解耦与替换 ( 支持同类 Engine 混合使用 )
+    api deps.afkt.dev_engine
 
     // ===========================
     // = Maven Central 方式自动集成 =

@@ -4,7 +4,8 @@ import afkt.db.database.room.AbstractRoomDatabase
 import afkt.db.database.room.RoomManager
 import afkt.db.database.room.module.note.NoteDatabase
 import android.text.TextUtils
-import androidx.room.Room
+import androidx.room3.Room
+import androidx.sqlite.driver.AndroidSQLiteDriver
 import dev.DevUtils
 
 /**
@@ -46,8 +47,7 @@ abstract class ImageDatabase : AbstractRoomDatabase() {
                 DevUtils.getContext(),
                 ImageDatabase::class.java, dbName
             )
-                // 允许主线程访问数据库
-                .allowMainThreadQueries()
+                .setDriver(AndroidSQLiteDriver())
                 // 构建数据库
                 .build()
             return database

@@ -62,11 +62,10 @@ class RoomViewModel : BaseViewModel() {
 
     // 点击添加数据事件
     val clickInsert = View.OnClickListener {
-        RoomMockData.insertNotes()
-        // 添加新的数据则更新加载更多状态
-        refreshLayout.get().hiIfNotNull { layout ->
-            // 是否有更多数据 `true` 无数据, `false` 还有数据
-            layout.setNoMoreData(false)
+        viewModelScope.launch {
+            RoomMockData.insertNotes()
+            // 添加新的数据则更新加载更多状态
+            refreshLayout.get()?.setNoMoreData(false)
         }
     }
 
@@ -205,8 +204,8 @@ class RoomViewModel : BaseViewModel() {
             val position = viewHolder.bindingAdapterPosition
             adapterModel.items.removeAt(position).hiIfNotNull { note ->
                 // 删除数据库数据
-                NoteDatabase.database()?.noteDao.hiIfNotNull { dao ->
-                    dao.deleteNoteByNoteId(note.id)
+                viewModelScope.launch {
+                    NoteDatabase.database()?.noteDao?.deleteNoteByNoteId(note.id)
                 }
             }
         }

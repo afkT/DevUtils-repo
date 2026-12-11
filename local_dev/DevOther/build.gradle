@@ -6,22 +6,24 @@ android {
 
 dependencies {
 
-    // ==========
-    // = kotlin =
-    // ==========
+    // ============
+    // = androidx =
+    // ============
 
-    api deps_kotlin.work_runtime
-    api deps_kotlin.datastore_preferences
+    // WorkManager 后台任务调度 https://mvnrepository.com/artifact/androidx.work/work-runtime
+    api deps_androidx.work_runtime
+    // DataStore 键值对持久化 https://mvnrepository.com/artifact/androidx.datastore/datastore-preferences
+    api deps_androidx.datastore_preferences
 
     // ================
     // = Dev 系列开发库 =
     // ================
 
-    // DevSimple - 简单敏捷开发库
-    api deps.dev.dev_simple
+    // DevSimple - Android 敏捷开发基础封装
+    api deps.afkt.dev_simple
 
-    // DevDeprecated - Dev 系列库弃用代码统一存储库
-    api deps.dev.dev_deprecated
+    // DevDeprecated - 集中存放 Dev 系列已弃用代码
+    api deps.afkt.dev_deprecated
 
     // ============
     // = 快捷开发库 =

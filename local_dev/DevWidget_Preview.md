@@ -1,11 +1,11 @@
 
 # About
 
-> DevWidget 主要是常用 UI 效果、特殊功能需求展示的自定义 View UI 库，持续增加开发中常用的 View 效果、Adapter 模式设计复用样式等，提升开发效率，便于快捷引用快速开发
+> DevWidget 提供 Android 自定义 View 组件，用于常用 UI 效果和特殊功能需求展示，持续增加开发中常用的 View 效果、Adapter 模式设计复用样式等，提升开发效率，便于快捷引用快速开发
 
 ## README
 
-- 效果可运行 DevUtils 项目点击 DevWidget UI 库查看
+- 效果可运行 DevUtils 项目点击 DevWidget 查看
 
 - 该库依赖 [DevApp](https://github.com/afkT/DevUtils/blob/master/lib/DevApp/README.md) 开发，需引用 DevApp 库
 
@@ -59,7 +59,7 @@ view.setProgressStyle(LoadProgressBar.ProgressStyle.RINGS)
 
 
 // 扇形 + 数字 + 无内外圆环
-view.setProgressStyle(CustomProgressBar.ProgressStyle.FAN_SHAPED)
+view.setProgressStyle(LoadProgressBar.ProgressStyle.FAN_SHAPED)
          .setProgressColor(ResourceUtils.getColor(R.color.sky_blue)) // 进度颜色
          .setCanvasNumber(true); // 是否绘制数字
 
@@ -87,7 +87,7 @@ view.setProgressStyle(LoadProgressBar.ProgressStyle.ARC_FAN_SHAPED)
 
 
 // 单独字体
-view.setProgressStyle(CustomProgressBar.ProgressStyle.NUMBER)
+view.setProgressStyle(LoadProgressBar.ProgressStyle.NUMBER)
          .setNumberTextSize(20F) // 字体大小
          .setNumberTextColor(ResourceUtils.getColor(R.color.deeppink)); // 字体颜色
 

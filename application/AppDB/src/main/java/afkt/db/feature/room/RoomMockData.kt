@@ -2,7 +2,7 @@ package afkt.db.feature.room
 
 import afkt.db.database.room.module.note.*
 import afkt.db.feature.MockData
-import dev.simple.extensions.hi.hiif.hiIfNotNull
+import androidx.room3.withWriteTransaction
 import dev.utils.DevFinal
 import dev.utils.common.RandomUtils
 import java.util.*
@@ -14,39 +14,35 @@ import kotlin.random.Random
  */
 object RoomMockData {
 
-    fun insertNotes(number: Int = RandomUtils.getRandom(1, 10)) {
-        val noteDao = NoteDatabase.database()?.noteDao
-        repeat(number) { insertNote(noteDao) }
+    suspend fun insertNotes(number: Int = RandomUtils.getRandom(1, 10)) {
+        val database = NoteDatabase.database() ?: return
+        val noteDao = database.noteDao ?: return
+        database.withWriteTransaction {
+            repeat(number) { insertNote(noteDao) }
+        }
     }
 
-    private fun insertNote(
-        noteDao: NoteDao? = NoteDatabase.database()?.noteDao
-    ) {
+    private suspend fun insertNote(noteDao: NoteDao) {
         val index = Random.nextInt(MockData.titles.size)
-        noteDao.hiIfNotNull { dao ->
-            Note(
-                id = 0,
-                title = MockData.titles[index],
-                content = MockData.contents[index],
-                type = NoteType.entries.toTypedArray().random(),
-                createdAt = Date(
-                    System.currentTimeMillis() - RandomUtils.nextLongRange(
-                        DevFinal.TIME.MONTH_MS,
-                        DevFinal.TIME.YEAR_MS
-                    )
+        val note = Note(
+            id = 0,
+            title = MockData.titles[index],
+            content = MockData.contents[index],
+            type = NoteType.entries.toTypedArray().random(),
+            createdAt = Date(
+                System.currentTimeMillis() - RandomUtils.nextLongRange(
+                    DevFinal.TIME.MONTH_MS,
+                    DevFinal.TIME.YEAR_MS
                 )
-            ).apply {
-                val noteId = dao.insertNote(this)
-                if (noteId != 0L && type != NoteType.TEXT) {
-                    // 保存新的 ID
-                    this.id = noteId
-                    // 随机插入图片
-                    val list = List(Random.nextInt(1, 4)) {
-                        createNotePicture(noteId)
-                    }
-                    dao.insertNotePictures(list)
-                }
+            )
+        )
+        val noteId = noteDao.insertNote(note)
+        if (noteId != 0L && note.type != NoteType.TEXT) {
+            // 随机插入图片
+            val list = List(Random.nextInt(1, 4)) {
+                createNotePicture(noteId)
             }
+            noteDao.insertNotePictures(list)
         }
     }
 

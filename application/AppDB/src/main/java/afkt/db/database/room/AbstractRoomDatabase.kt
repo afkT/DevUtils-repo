@@ -1,6 +1,6 @@
 package afkt.db.database.room
 
-import androidx.room.RoomDatabase
+import androidx.room3.RoomDatabase
 
 /**
  * detail: Room Database 抽象类

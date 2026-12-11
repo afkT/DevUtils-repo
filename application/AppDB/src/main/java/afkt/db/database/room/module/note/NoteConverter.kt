@@ -1,6 +1,6 @@
 package afkt.db.database.room.module.note
 
-import androidx.room.TypeConverter
+import androidx.room3.ColumnTypeConverter
 import java.util.*
 
 /**
@@ -9,27 +9,27 @@ import java.util.*
  */
 class NoteConverter {
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun convertToEntityPropertyDate(databaseValue: Long): Date? {
         return if (databaseValue == 0L) null else Date(databaseValue)
     }
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun convertToDatabaseValueDate(entityProperty: Date?): Long {
         return entityProperty?.time ?: 0L
     }
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun convertToEntityPropertyNoteType(databaseValue: String?): NoteType? {
         return databaseValue?.let { runCatching { NoteType.valueOf(it) }.getOrNull() }
     }
 
-    @TypeConverter
+    @ColumnTypeConverter
     fun convertToDatabaseValueNoteType(entityProperty: NoteType?): String? {
         return entityProperty?.name
     }
 
-//    @TypeConverter
+//    @ColumnTypeConverter
 //    fun convertToEntityPropertyNotePicture(databaseValue: String?): List<NotePicture>? {
 //        return databaseValue?.let {
 //            runCatching {
@@ -40,7 +40,7 @@ class NoteConverter {
 //        }
 //    }
 //
-//    @TypeConverter
+//    @ColumnTypeConverter
 //    fun convertToDatabaseValueNotePicture(entityProperty: List<NotePicture>?): String? {
 //        return entityProperty?.toJson()
 //    }

@@ -1,20 +1,18 @@
 apply from: rootProject.file(files.build_app_gradle)
 apply from: rootProject.file(files.build_router_app_gradle)
+apply plugin: 'com.google.devtools.ksp'
 
 android {
     namespace "afkt.db"
 
     defaultConfig {
         applicationId "afkt.db"
-
-        // 指定 room.schemaLocation 生成的文件路径
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments += ["room.schemaLocation":
-                                      "$projectDir/schemas".toString()]
-            }
-        }
     }
+}
+
+ksp {
+    // Room 3 导出的数据库 schema 目录
+    arg('room.schemaLocation', file('schemas').path)
 }
 
 dependencies {
@@ -23,25 +21,31 @@ dependencies {
     // = kotlin =
     // ==========
 
-    api deps_kotlin.room
-    api deps_kotlin.room_runtime
-    kapt deps_kotlin.room_compiler
+    // Kotlin JVM 元数据 https://mvnrepository.com/artifact/org.jetbrains.kotlin/kotlin-metadata-jvm
     kapt deps_kotlin.metadata
+
+    // ============
+    // = androidx =
+    // ============
+
+    // Room 3 SQLite 数据持久化库 https://mvnrepository.com/artifact/androidx.room3
+    api deps_androidx.room3_runtime
+    ksp deps_androidx.room3_compiler
 
     // ================
     // = Dev 系列开发库 =
     // ================
 
-    // DevSimple - 简单敏捷开发库
-    api deps.dev.dev_simple
+    // DevSimple - Android 敏捷开发基础封装
+    api deps.afkt.dev_simple
 
     // ============
     // = 快捷开发库 =
     // ============
 
-    // 标题栏框架 https://github.com/getActivity/TitleBar
+    // TitleBar Android 标题栏组件 https://github.com/getActivity/TitleBar
     api deps_lib.common_widget.titleBar
-    // 下拉刷新框架 https://github.com/scwang90/SmartRefreshLayout
+    // SmartRefreshLayout 下拉刷新与加载更多 https://github.com/scwang90/SmartRefreshLayout
     api deps_lib.common_widget.smartrefreshlayout
     api deps_lib.common_widget.smartrefresh_header_classics
     api deps_lib.common_widget.smartrefresh_footer_classics

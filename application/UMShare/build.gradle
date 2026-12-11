@@ -25,14 +25,14 @@ dependencies {
     // = Dev 系列开发库 =
     // ================
 
-    // DevSimple - 简单敏捷开发库
-    api deps.dev.dev_simple
+    // DevSimple - Android 敏捷开发基础封装
+    api deps.afkt.dev_simple
 
     // ============
     // = 快捷开发库 =
     // ============
 
-    // 标题栏框架 https://github.com/getActivity/TitleBar
+    // TitleBar Android 标题栏组件 https://github.com/getActivity/TitleBar
     api deps_lib.common_widget.titleBar
 
     // =========

@@ -1,6 +1,6 @@
 package afkt.db.database.room.module.note
 
-import androidx.room.*
+import androidx.room3.*
 import java.util.*
 
 // ===============
@@ -77,8 +77,8 @@ data class NoteAndPicture(
     val note: Note,
 
     @Relation(
-        parentColumn = "id",
-        entityColumn = "noteId"
+        parentColumns = ["id"],
+        entityColumns = ["noteId"]
     )
     val pictures: MutableList<NotePicture>
 )

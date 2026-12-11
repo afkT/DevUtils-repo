@@ -1,6 +1,6 @@
 package afkt.db.database.room.module.note
 
-import androidx.room.*
+import androidx.room3.*
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -15,16 +15,16 @@ interface NoteDao {
     // ===============
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertNote(note: Note): Long
+    suspend fun insertNote(note: Note): Long
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertNotes(vararg notes: Note): LongArray
+    suspend fun insertNotes(vararg notes: Note): LongArray
 
     @Delete
-    fun deleteNote(note: Note): Int
+    suspend fun deleteNote(note: Note): Int
 
     @Query("DELETE FROM NoteTable WHERE id = :noteId")
-    fun deleteNoteByNoteId(noteId: Long): Int
+    suspend fun deleteNoteByNoteId(noteId: Long): Int
 
     // ============================
     // = Note 与 NotePicture 一对多 =
@@ -66,16 +66,16 @@ interface NoteDao {
     // ===================
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    fun insertNotePictures(pictures: List<NotePicture>): List<Long>
+    suspend fun insertNotePictures(pictures: List<NotePicture>): List<Long>
 
     @Delete
-    fun deleteNotePictures(vararg notePictures: NotePicture): Int
+    suspend fun deleteNotePictures(vararg notePictures: NotePicture): Int
 
     /**
      * 根据 noteId 删除该笔记下的所有图片 ( 级联删除由数据库外键已保证，这里提供便捷方法 )
      */
     @Query("DELETE FROM NotePictureTable WHERE noteId = :noteId")
-    fun deleteNotePicturesByNoteId(noteId: Long): Int
+    suspend fun deleteNotePicturesByNoteId(noteId: Long): Int
 
     /**
      * 根据 noteId 查询该笔记下的所有图片

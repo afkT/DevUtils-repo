@@ -20,8 +20,6 @@
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
 
--dontshrink
--dontoptimize
 -dontwarn com.google.android.maps.**
 -dontwarn com.squareup.okhttp.**
 -dontwarn android.webkit.WebView

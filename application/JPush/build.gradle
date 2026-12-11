@@ -1,8 +1,8 @@
 apply from: rootProject.file(files.build_app_gradle)
 apply from: rootProject.file(files.build_router_app_gradle)
-// 华为推送所需
+// 华为推送构建插件 https://mvnrepository.com/artifact/com.huawei.agconnect/agcp
 apply plugin: 'com.huawei.agconnect'
-// 荣耀推送所需
+// 荣耀推送构建插件 https://developer.honor.com/cn/docs/11002/guides/intergrate
 apply plugin: 'com.hihonor.mcs.asplugin'
 
 android {
@@ -59,14 +59,14 @@ dependencies {
     // = Dev 系列开发库 =
     // ================
 
-    // DevSimple - 简单敏捷开发库
-    api deps.dev.dev_simple
+    // DevSimple - Android 敏捷开发基础封装
+    api deps.afkt.dev_simple
 
     // ============
     // = 快捷开发库 =
     // ============
 
-    // 标题栏框架 https://github.com/getActivity/TitleBar
+    // TitleBar Android 标题栏组件 https://github.com/getActivity/TitleBar
     api deps_lib.common_widget.titleBar
 
     // =========

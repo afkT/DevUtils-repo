@@ -11,11 +11,11 @@ dependencies {
     // = Dev 系列开发库 =
     // ================
 
-    // DevEngine - 第三方框架解耦、一键替换第三方库、同类库多 Engine 组件化混合使用
-    api deps.dev.dev_engine
+    // DevEngine - 第三方库解耦与替换 ( 支持同类 Engine 混合使用 )
+    api deps.afkt.dev_engine
 
-    // DevDeprecated - Dev 系列库弃用代码统一存储库
-    api deps.dev.dev_deprecated
+    // DevDeprecated - 集中存放 Dev 系列已弃用代码
+    api deps.afkt.dev_deprecated
 
     // ===========================
     // = Maven Central 方式自动集成 =
@@ -25,15 +25,15 @@ dependencies {
     // = 极光推送 =
     // ==========
 
-    // https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush
+    // 极光推送 SDK https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush
     api deps_sdk.jiguang.jpush
-    // https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore
+    // 极光 SDK 核心组件 https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore
     api deps_sdk.jiguang.jcore
 
 //    // Google Play 版本
-//    // https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush-google
+//    // 极光推送 SDK ( Google Play 版 ) https://mvnrepository.com/artifact/cn.jiguang.sdk/jpush-google
 //    api deps_sdk.jiguang.jpush_google
-//    // https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore-google
+//    // 极光 SDK 核心组件 ( Google Play 版 ) https://mvnrepository.com/artifact/cn.jiguang.sdk/jcore-google
 //    api deps_sdk.jiguang.jcore_google
 
     // ============
