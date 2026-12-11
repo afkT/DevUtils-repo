@@ -3,10 +3,10 @@ apply from: rootProject.file(files.build_router_app_gradle)
 apply plugin: 'com.google.devtools.ksp'
 
 android {
-    namespace "afkt.db"
+    namespace = "afkt.db"
 
     defaultConfig {
-        applicationId "afkt.db"
+        applicationId = "afkt.db"
     }
 }
 

@@ -6,10 +6,10 @@ apply plugin: 'com.huawei.agconnect'
 apply plugin: 'com.hihonor.mcs.asplugin'
 
 android {
-    namespace "afkt.gtpush"
+    namespace = "afkt.gtpush"
 
     defaultConfig {
-        applicationId "afkt.gtpush"
+        applicationId = "afkt.gtpush"
 
         ndk {
             // 选择要添加的对应 cpu 类型的 .so 库

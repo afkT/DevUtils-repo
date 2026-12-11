@@ -2,10 +2,10 @@ apply from: rootProject.file(files.build_app_gradle)
 apply from: rootProject.file(files.build_router_app_gradle)
 
 android {
-    namespace "afkt.umshare"
+    namespace = "afkt.umshare"
 
     defaultConfig {
-        applicationId "afkt.umshare"
+        applicationId = "afkt.umshare"
 
         ndk {
             // 选择要添加的对应 cpu 类型的 .so 库

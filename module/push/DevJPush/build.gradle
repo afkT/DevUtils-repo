@@ -1,7 +1,7 @@
 apply from: rootProject.file(files.lib_app_gradle)
 
 android {
-    namespace "dev.jpush"
+    namespace = "dev.jpush"
 }
 
 dependencies {
