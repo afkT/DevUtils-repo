@@ -1,3 +1,8 @@
+// 加载 DevUtils 系列库独占仓库规则
+apply from: rootProject.file(rootProject.ext.files.afkt_repository_gradle)
+// 取得独占仓库配置闭包
+def configureAfktRepository = rootProject.ext.configureAfktRepository
+
 // 加载 Google Maven 仓库配置
 apply from: rootProject.file(rootProject.ext.files.google_repository_gradle)
 // 取得官方 Google Maven 和阿里云 Google 镜像的注册入口
@@ -18,23 +23,27 @@ apply from: rootProject.file(rootProject.ext.files.legacy_repository_gradle)
 // 取得旧版依赖的仓库配置闭包
 def configureLegacyModules = rootProject.ext.configureLegacyModules
 
+// 加载补充仓库配置
+apply from: rootProject.file(rootProject.ext.files.fallback_repository_gradle)
+// 取得补充仓库配置闭包
+def configureFallbackRepositories = rootProject.ext.configureFallbackRepositories
+
+// 加载 SDK 仓库配置
+apply from: rootProject.file(rootProject.ext.files.sdk_repository_gradle)
+// 取得极光和其他 SDK 仓库的注册入口
+def configureJiguangRepository = rootProject.ext.configureJiguangRepository
+def configureOtherSdkRepositories = rootProject.ext.configureOtherSdkRepositories
+
+// 根据配置决定官方仓库和阿里云镜像的优先级
+def repositoryOrder = preferAliyunRepositories() ? ["aliyunMirror", "official"] : ["official", "aliyunMirror"]
+
 
 // 该 repositories 用于 app、module dependencies 第三方库 implementation 等依赖加载
 allprojects { targetProject
     ->
     targetProject.repositories {
-        // io.github.afkt 仅从阿里云 Central 仓库解析，不参与其它仓库查找
-        exclusiveContent {
-            forRepository {
-                maven {
-                    name = "AliyunDevUtils"
-                    url = uri("https://maven.aliyun.com/repository/central")
-                }
-            }
-            filter {
-                includeGroup("io.github.afkt")
-            }
-        }
+        // io.github.afkt 固定从阿里云 Central 解析
+        configureAfktRepository(targetProject.repositories)
 
         // 名单中的模块只从 JitPack 解析，名单维护在 jitpack_repository.gradle
         configureJitPackModules(targetProject.repositories)
@@ -42,66 +51,36 @@ allprojects { targetProject
         // 旧版 Luban 优先从阿里云 public 解析，jcenter 作为次选
         configureLegacyModules(targetProject.repositories)
 
-        // 优先查询官方仓库，后面的阿里云镜像沿用对应的过滤规则
-        googleMavenRepositories.official.call(targetProject.repositories)
-
-        // 极光推送 SDK 仓库 https://docs.jiguang.cn/jpush/client/Android/android_guide
-        maven {
-            name = "JiguangReleases"
-            url = uri("https://maven.jiguang.cn/nexus/content/repositories/releases/")
-            content {
-                includeGroup("cn.jiguang.sdk")
-                includeGroup("cn.jiguang.sdk.plugin")
+        // 按地区或手动配置选择官方仓库和阿里云镜像的优先级 https://maven.aliyun.com/mvn/view
+        repositoryOrder.each { source
+            ->
+            googleMavenRepositories[source].call(targetProject.repositories)
+            if (source == "official") {
+                configureJiguangRepository(targetProject.repositories)
             }
+            mavenCentralRepositories[source].call(targetProject.repositories)
         }
 
-        mavenCentralRepositories.official.call(targetProject.repositories)
+        // 按固定顺序注册补充仓库
+        configureFallbackRepositories(targetProject.repositories)
 
-        // 官方仓库之后按依赖来源查询阿里云镜像 https://maven.aliyun.com/mvn/view
-        googleMavenRepositories.aliyunMirror.call(targetProject.repositories)
-        mavenCentralRepositories.aliyunMirror.call(targetProject.repositories)
+        // 按固定顺序注册其他 SDK 仓库
+        configureOtherSdkRepositories(targetProject.repositories)
+    }
+}
 
-        // 保留旧版依赖的仓库来源
-        maven { url = "https://maven.aliyun.com/repository/public" }
-        maven { url = "https://maven.aliyun.com/repository/gradle-plugin" }
-        maven { url = "https://maven.aliyun.com/repository/jcenter" }
-
-        // JitPack 普通仓库用于独占名单之外的依赖
-        maven { url = "https://jitpack.io" }
-        maven { url = "https://plugins.gradle.org/m2" }
-
-        maven {
-            url = uri("https://maven.aliyun.com/repository/apache-snapshots")
-            mavenContent { snapshotsOnly() }
-        }
-        maven {
-            url = uri("https://central.sonatype.com/repository/maven-snapshots/")
-            mavenContent { snapshotsOnly() }
-        }
-
-        // =============
-        // = 第三方 SDK =
-        // =============
-
-        // 个推 maven
-        maven { url = "https://mvn.getui.com/nexus/content/repositories/releases/" }
-
-        // 华为 maven
-        maven { url = "https://developer.huawei.com/repo/" }
-
-        // 荣耀 maven
-        maven { url = "https://developer.hihonor.com/repo/" }
-
-        // 抖音 maven
-        maven { url = "https://artifact.bytedance.com/repository/AwemeOpenSDK" }
-
-        // OPPO maven username、password 是 OPPO 官方要求配置的固定值 ( 不可修改 )
-        maven {
-            url = "https://maven.columbus.heytapmobi.com/repository/releases/"
-            credentials {
-                username "nexus"
-                password "c0b08da17e3ec36c3870fed674a0bcb36abc2e23"
-            }
+// 优先读取 local.properties，再读取 Gradle 项目属性，最后根据 JVM 地区决定
+private boolean preferAliyunRepositories() {
+    def localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.isFile()) {
+        def localProperties = new Properties()
+        localPropertiesFile.withInputStream { localProperties.load(it) }
+        def localValue = localProperties.getProperty("preferAliyunRepositories")
+        if (localValue != null) {
+            return localValue.toBoolean()
         }
     }
+    return rootProject.providers.gradleProperty("preferAliyunRepositories")
+            .map { it.toBoolean() }
+            .getOrElse(Locale.getDefault().country == "CN")
 }

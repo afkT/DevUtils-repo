@@ -1,0 +1,42 @@
+ext.configureJiguangRepository = { repositoryHandler
+    ->
+    // 极光推送 SDK 仓库 https://docs.jiguang.cn/jpush/client/Android/android_guide
+    repositoryHandler.maven {
+        name = "JiguangReleases"
+        url = uri("https://maven.jiguang.cn/nexus/content/repositories/releases/")
+        content {
+            includeGroup("cn.jiguang.sdk")
+            includeGroup("cn.jiguang.sdk.plugin")
+        }
+    }
+}
+
+ext.configureOtherSdkRepositories = { repositoryHandler
+    ->
+    repositoryHandler.with {
+        // =============
+        // = 第三方 SDK =
+        // =============
+
+        // 个推 maven
+        maven { url = "https://mvn.getui.com/nexus/content/repositories/releases/" }
+
+        // 华为 maven
+        maven { url = "https://developer.huawei.com/repo/" }
+
+        // 荣耀 maven
+        maven { url = "https://developer.hihonor.com/repo/" }
+
+        // 抖音 maven
+        maven { url = "https://artifact.bytedance.com/repository/AwemeOpenSDK" }
+
+        // OPPO maven username、password 是 OPPO 官方要求配置的固定值 ( 不可修改 )
+        maven {
+            url = "https://maven.columbus.heytapmobi.com/repository/releases/"
+            credentials {
+                username "nexus"
+                password "c0b08da17e3ec36c3870fed674a0bcb36abc2e23"
+            }
+        }
+    }
+}
